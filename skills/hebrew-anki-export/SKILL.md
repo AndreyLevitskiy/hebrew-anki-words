@@ -157,17 +157,17 @@ Primary: ElevenLabs (replaced macOS Carmit as the main voice in July 2026). Conf
 
 | Параметр | Значение |
 |---|---|
-| Голос | **Jessica** — `cgSgspJ2msm6clMCkdW9` |
-| Модель | `eleven_v3` |
+| Голос | `s0T0DT6EAPeX57MQpn3I` (library voice, paid plan since Dec 2026; earlier Jessica `cgSgspJ2msm6clMCkdW9`) |
+| Модель | `eleven_v4` (since Dec 2026; earlier `eleven_v3`) |
 | Language override | `language_code: "he"` |
 | Stability | `1.0` (пресет **Robust**) |
 | similarity_boost | `0.75`, `use_speaker_boost: true` |
-| Префикс текста | `[spoken in Hebrew] ` (a v3 direction, not read aloud) |
+| Префикс текста | `[spoken in Hebrew] ` (a direction, not read aloud — checked on v4: +0.16 s) |
 | Формат | `mp3_44100_128` |
 
 - The API key is read from `~/.config/hebrew-json/elevenlabs_key` (falls back to `.elevenlabs_key` in the project folder). It lives outside the repo and **must never be bundled** into a skill zip.
 - Library voices (Juniper, Aria, Charlotte…) need a **paid** plan (`402 paid_plan_required` on free); only premade voices work on free. To switch voice, change `EL_VOICE_ID`.
-- The API key "Hebrew Card with Claude" is capped at **10 000 credits**; a sentence costs 5–10× a word.
+- Paid subscription since Dec 2026 (the old 10 000-credit cap on the key no longer blocks). The key only has text-to-speech permission: `/v1/voices` and `/v1/user/subscription` return `missing_permissions` — that is expected.
 
 **Fallback:** if ElevenLabs fails (quota, auth, network), the script switches to macOS **`say -v "Carmit (Enhanced)"`** + ffmpeg → mp3 for the rest of the run and prints `⚠ Озвучено запасным голосом Carmit (N): …`. Always tell the user which words got the fallback voice; they can be re-voiced with Jessica after the quota resets. If even the fallback fails, the card has no audio (`✗`) — never ship that silently.
 

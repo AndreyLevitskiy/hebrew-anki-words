@@ -22,9 +22,9 @@ EL_KEY_PATH   = os.path.expanduser("~/.config/hebrew-json/elevenlabs_key")  # в
 _LEGACY_KEY   = os.path.join(SCRIPT_DIR, ".elevenlabs_key")                 # старое место, fallback
 if not os.path.exists(EL_KEY_PATH) and os.path.exists(_LEGACY_KEY):
     EL_KEY_PATH = _LEGACY_KEY
-EL_VOICE_ID   = "cgSgspJ2msm6clMCkdW9"   # Jessica
-EL_VOICE_NAME = "Jessica"
-EL_MODEL      = "eleven_v3"
+EL_VOICE_ID   = "s0T0DT6EAPeX57MQpn3I"   # library voice chosen Dec 2026 (was Jessica cgSgspJ2msm6clMCkdW9)
+EL_VOICE_NAME = "s0T0DT6E"
+EL_MODEL      = "eleven_v4"
 EL_LANGUAGE   = "he"                      # language override
 EL_STABILITY  = 1.0                       # "Robust" preset
 EL_PREFIX     = "[spoken in Hebrew] "     # audio tag; not read aloud
