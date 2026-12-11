@@ -75,7 +75,7 @@ jobs:
           if git fetch -q --depth 1 origin builds; then git checkout -q -b builds FETCH_HEAD; else git checkout -q --orphan builds; fi
           rm -rf "$NAME"; mkdir -p "$NAME"; cp "$RUNNER_TEMP/out"/* "$NAME"/
           git add -A "$NAME"
-          git commit -q -m "колоды: $NAME" && git push -q origin builds
+          git diff --cached --quiet || { git commit -q -m "колоды: $NAME" && git push -q origin builds; }
 
       - uses: actions/upload-artifact@v4
         if: always()
