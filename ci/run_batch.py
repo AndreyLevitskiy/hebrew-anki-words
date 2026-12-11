@@ -29,6 +29,27 @@ if not key:
     log("✗ Нет секрета HEBREW_CARDS_CLAUDE (ключ ElevenLabs) в настройках репо — ничего не делаю.")
     open(os.path.join(out_dir, "report.txt"), "w").write("\n".join(report) + "\n")
     sys.exit(1)
+# 1a. check the key before touching the base (no credits spent:
+# a valid TTS-only key gets "missing_permissions" here, a wrong one "invalid_api_key")
+import urllib.request, urllib.error
+shape = (f"длина {len(key)}, начинается с sk_: {'да' if key.startswith('sk_') else 'нет'}, "
+         f"кавычки внутри: {'да' if any(q in key for q in '\'\"') else 'нет'}, "
+         f"пробелы внутри: {'да' if any(c.isspace() for c in key) else 'нет'}")
+try:
+    req = urllib.request.Request("https://api.elevenlabs.io/v1/user/subscription", headers={"xi-api-key": key})
+    urllib.request.urlopen(req, timeout=30).read()
+    verdict = "ok"
+except urllib.error.HTTPError as e:
+    body = e.read().decode("utf-8", "replace")
+    verdict = "invalid" if "invalid_api_key" in body else ("ok" if "missing_permissions" in body else f"http {e.code}")
+except Exception as e:
+    verdict = f"error {e.__class__.__name__}"
+log(f"Ключ ElevenLabs: {verdict} ({shape})")
+if verdict == "invalid":
+    log("✗ ElevenLabs не принял ключ — базу не трогаю.")
+    open(os.path.join(out_dir, "report.txt"), "w", encoding="utf-8").write("\n".join(report) + "\n")
+    sys.exit(1)
+
 kdir = os.path.expanduser("~/.config/hebrew-json")
 os.makedirs(kdir, mode=0o700, exist_ok=True)
 kpath = os.path.join(kdir, "elevenlabs_key")
