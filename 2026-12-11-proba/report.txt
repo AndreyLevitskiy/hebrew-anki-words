@@ -1,2 +1,11 @@
-Ключ ElevenLabs: invalid (длина 69, начинается с sk_: нет, кавычки внутри: нет, пробелы внутри: нет)
-✗ ElevenLabs не принял ключ — базу не трогаю.
+Ключ ElevenLabs: ok (длина 51, начинается с sk_: да, кавычки внутри: нет, пробелы внутри: нет)
+Партия 2026-12-11-proba: 1 слов
+  + להתמקח (לְהִתְמַקֵּחַ) [леhитмакеах] → התפעל מילים
+JSON обновлён: +1 слов
+→ база опубликована в GitHub
+  ✓ new_words_התפעל.apkg (1 карточек)
+Готово: 1 файл(ов)
+  → /home/runner/work/hebrew-anki-words/hebrew-anki-words/new_words_התפעל.apkg
+Спряжения התפעל: להתמקח
+DONE cards: 3 audio fail: 0 [] -> /Users/andreilevitskii/Claude/Projects/Hebrew Json/conj_התפעל_2026-12-11-proba.apkg
+Файлы: conj_התפעל_2026-12-11-proba.apkg, new_words_התפעל.apkg
