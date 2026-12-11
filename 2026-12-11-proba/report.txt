@@ -7,9 +7,8 @@ JSON обновлён: +1 слов
   ✓ new_words_התפעל.apkg (1 карточек)
 Готово: 1 файл(ов)
   → /home/runner/work/hebrew-anki-words/hebrew-anki-words/new_words_התפעל.apkg
-  ⚠ ElevenLabs 401 для בַּשּׁוּק צָרִיךְ לְהִתְמַקֵּחַ: {"detail":{"type":"authentication_error","code":"unauthorized","message":"Invalid API key","status":"invalid_api_key","request_id":"367d84c558c9eb29d79edad3cf44a81c"}}
+  ⚠ ElevenLabs 401 для בַּשּׁוּק צָרִיךְ לְהִתְמַקֵּחַ: {"detail":{"type":"authentication_error","code":"unauthorized","message":"Invalid API key","status":"invalid_api_key","request_id":"f6f2b5f7419682a5b06ce5a5439f1c96"}}
   ⚠ ElevenLabs недоступен — дальше озвучка голосом Carmit
   ✗ Запасная озвучка (say) не сработала для בַּשּׁוּק צָרִיךְ לְהִתְמַקֵּחַ: [Errno 2] No such file or directory: 'say'
-Спряжения התפעל: להתמקח
-DONE cards: 3 audio fail: 3 ['התמקחתם', 'נתמקח', 'מתמקחת'] -> /Users/andreilevitskii/Claude/Projects/Hebrew Json/conj_התפעל_2026-12-11-proba.apkg
-Файлы: conj_התפעל_2026-12-11-proba.apkg, new_words_התפעל.apkg
+↩ Есть слова без озвучки: изменения базы откатаны, партию можно запустить заново
+Колоды без звука не выкладываю. Остановился до спряжений.
