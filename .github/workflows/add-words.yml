@@ -54,7 +54,7 @@ jobs:
       - name: Слова, озвучка, колоды
         id: run
         env:
-          ELEVENLABS_API_KEY: ${{ secrets.ELEVENLABS_API_KEY }}
+          ELEVENLABS_API_KEY: ${{ secrets.HEBREW_CARDS_CLAUDE }}
         run: |
           set +e
           python3 ci/run_batch.py "${{ steps.batch.outputs.file }}" "$RUNNER_TEMP/out"

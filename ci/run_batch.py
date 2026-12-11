@@ -8,7 +8,7 @@ add_words.py --words-file) or {"words": [...], "conj": true}.
 Steps: add_words.py (JSON + audio + .apkg + push to main), then conjugation
 cards for the verbs that were actually added (conj_tools/conj_deck.py, Pealim).
 All .apkg files and report.txt go to OUT_DIR.
-The ElevenLabs key comes from the ELEVENLABS_API_KEY env var (a repo secret)
+The ElevenLabs key comes from the ELEVENLABS_API_KEY env var (repo secret HEBREW_CARDS_CLAUDE)
 and is written only to the runner's ~/.config/hebrew-json/elevenlabs_key.
 """
 import collections, glob, json, os, re, shutil, subprocess, sys
@@ -26,7 +26,7 @@ def log(line=""):
 # 1. key from the repo secret -> the path add_words.py already reads
 key = os.environ.get("ELEVENLABS_API_KEY", "").strip()
 if not key:
-    log("✗ Нет секрета ELEVENLABS_API_KEY в настройках репо — ничего не делаю.")
+    log("✗ Нет секрета HEBREW_CARDS_CLAUDE (ключ ElevenLabs) в настройках репо — ничего не делаю.")
     open(os.path.join(out_dir, "report.txt"), "w").write("\n".join(report) + "\n")
     sys.exit(1)
 kdir = os.path.expanduser("~/.config/hebrew-json")
