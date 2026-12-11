@@ -1,0 +1,90 @@
+name: Добавить слова
+
+# Запуск: новый файл в batches/ на main, или вручную (Actions → Run workflow).
+on:
+  push:
+    branches: [main]
+    paths: ['batches/*.json']
+  workflow_dispatch:
+    inputs:
+      batch:
+        description: 'Файл партии, например batches/2026-12-11.json'
+        required: true
+
+permissions:
+  contents: write
+
+concurrency:
+  group: add-words
+  cancel-in-progress: false
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    timeout-minutes: 40
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 2
+
+      - name: Найти партию
+        id: batch
+        env:
+          INPUT_BATCH: ${{ inputs.batch }}
+        run: |
+          if [ -n "$INPUT_BATCH" ]; then
+            f="$INPUT_BATCH"
+          else
+            f=$(git diff --name-only --diff-filter=AM HEAD~1 HEAD -- 'batches/*.json' | tail -1)
+          fi
+          [ -f "$f" ] || { echo "Нет файла партии: '$f'"; exit 1; }
+          echo "file=$f" >> "$GITHUB_OUTPUT"
+          echo "name=$(basename "$f" .json)" >> "$GITHUB_OUTPUT"
+
+      - name: Подготовить окружение как на Маке
+        run: |
+          git config user.name  "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git pull --rebase -q origin main
+          # скрипты спряжений ищут проект по пути с Мака
+          sudo mkdir -p "/Users/andreilevitskii/Claude/Projects"
+          sudo ln -sfn "$GITHUB_WORKSPACE" "/Users/andreilevitskii/Claude/Projects/Hebrew Json"
+          mkdir -p ~/Desktop
+
+      - name: Слова, озвучка, колоды
+        id: run
+        env:
+          ELEVENLABS_API_KEY: ${{ secrets.ELEVENLABS_API_KEY }}
+        run: |
+          set +e
+          python3 ci/run_batch.py "${{ steps.batch.outputs.file }}" "$RUNNER_TEMP/out"
+          echo "code=$?" >> "$GITHUB_OUTPUT"
+
+      - name: Выложить колоды в ветку builds
+        if: always()
+        env:
+          NAME: ${{ steps.batch.outputs.name }}
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          [ -d "$RUNNER_TEMP/out" ] || exit 0
+          b="$RUNNER_TEMP/builds"; mkdir -p "$b"; cd "$b"
+          git init -q
+          git config user.name  "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git remote add origin "https://x-access-token:${GH_TOKEN}@github.com/${GITHUB_REPOSITORY}.git"
+          if git fetch -q --depth 1 origin builds; then git checkout -q -b builds FETCH_HEAD; else git checkout -q --orphan builds; fi
+          rm -rf "$NAME"; mkdir -p "$NAME"; cp "$RUNNER_TEMP/out"/* "$NAME"/
+          git add -A "$NAME"
+          git commit -q -m "колоды: $NAME" && git push -q origin builds
+
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: decks-${{ steps.batch.outputs.name }}
+          path: ${{ runner.temp }}/out
+          if-no-files-found: ignore
+
+      - name: Итог
+        run: |
+          cat "$RUNNER_TEMP/out/report.txt" || true
+          [ "${{ steps.run.outputs.code }}" = "0" ]
