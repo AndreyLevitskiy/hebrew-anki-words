@@ -45,6 +45,7 @@ for old in glob.glob(os.path.join(ROOT, "*.apkg")):
     os.remove(old)
 
 # 2. words: JSON + audio + decks + push of hebrew_words.json
+head_before = subprocess.run(["git", "-C", ROOT, "rev-parse", "HEAD"], capture_output=True, text=True).stdout.strip()
 log(f"Партия {name}: {len(words)} слов")
 r = subprocess.run([sys.executable, os.path.join(ROOT, "add_words.py"), "--words-file", tmp_words],
                    capture_output=True, text=True, cwd=ROOT)
@@ -54,6 +55,23 @@ for line in out.splitlines():
     if line.strip().startswith(("+ ", "Пропущено", "JSON", "→", "⚠", "✗", "✓", "Готово")):
         log(line.rstrip())
 failed = r.returncode != 0 or "НЕ опубликована" in out or "Без озвучки" in out or "запасным голосом" in out
+
+# words without sound must not stay in the base, or a rerun would skip them as duplicates
+if "Без озвучки" in out:
+    head_now = subprocess.run(["git", "-C", ROOT, "rev-parse", "HEAD"], capture_output=True, text=True).stdout.strip()
+    if head_now != head_before:
+        rv = subprocess.run(["git", "-C", ROOT, "revert", "--no-edit", f"{head_before}..{head_now}"], capture_output=True, text=True)
+        ps = subprocess.run(["git", "-C", ROOT, "push", "-q", "origin", "main"], capture_output=True, text=True)
+        if rv.returncode == 0 and ps.returncode == 0:
+            log("↩ Есть слова без озвучки: изменения базы откатаны, партию можно запустить заново")
+        else:
+            log("⚠ Не удалось откатить базу: " + (rv.stderr + ps.stderr).strip()[:300])
+    for d in glob.glob(os.path.join(ROOT, "*.apkg")):
+        os.remove(d)
+    log("Колоды без звука не выкладываю. Остановился до спряжений.")
+    open(os.path.join(out_dir, "report.txt"), "w", encoding="utf-8").write("\n".join(report) + "\n")
+    os.remove(kpath)
+    sys.exit(1)
 
 # 3. conjugation cards for verbs that were added in this run
 added = set(re.findall(r"^\s*\+ (\S.*?) \(", out, re.M))
