@@ -32,9 +32,6 @@ if not key:
 # 1a. check the key before touching the base (no credits spent:
 # a valid TTS-only key gets "missing_permissions" here, a wrong one "invalid_api_key")
 import urllib.request, urllib.error
-shape = (f"длина {len(key)}, начинается с sk_: {'да' if key.startswith('sk_') else 'нет'}, "
-         f"кавычки внутри: {'да' if any(q in key for q in '\'\"') else 'нет'}, "
-         f"пробелы внутри: {'да' if any(c.isspace() for c in key) else 'нет'}")
 try:
     req = urllib.request.Request("https://api.elevenlabs.io/v1/user/subscription", headers={"xi-api-key": key})
     urllib.request.urlopen(req, timeout=30).read()
@@ -44,7 +41,7 @@ except urllib.error.HTTPError as e:
     verdict = "invalid" if "invalid_api_key" in body else ("ok" if "missing_permissions" in body else f"http {e.code}")
 except Exception as e:
     verdict = f"error {e.__class__.__name__}"
-log(f"Ключ ElevenLabs: {verdict} ({shape})")
+log("Ключ ElevenLabs: " + ("принят" if verdict == "ok" else ("не принят" if verdict == "invalid" else f"не проверен ({verdict})")))
 if verdict == "invalid":
     log("✗ ElevenLabs не принял ключ — базу не трогаю.")
     open(os.path.join(out_dir, "report.txt"), "w", encoding="utf-8").write("\n".join(report) + "\n")
