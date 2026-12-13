@@ -1,0 +1,32 @@
+Ключ ElevenLabs: принят
+Партия 2026-12-13-shiur: 12 слов
+  + נר (נֵר) [нер] → מילים
+  + נורה (נוּרָה) [нура] → מילים
+  + מודעה (מוֹדָעָה) [модаа] → מילים
+  + משופץ / משופצת (מְשֻׁפָּץ / מְשֻׁפֶּצֶת) [мешупац / мешупецет] → מילים
+  + לפספס (לְפַסְפֵס) [лефасфес] → פיעל מילים
+  + מערבל בטון (מְעַרְבֵּל בֶּטוֹן) [меарбел бетон] → מילים
+  + מערבל מזון (מְעַרְבֵּל מָזוֹן) [меарбел мазон] → מילים
+  + מזון (מָזוֹן) [мазон] → מילים
+  + יחס (יַחַס) [йахас] → מילים
+  + לעסוק (לַעֲסֹק) [лаасок] → פעל מילים
+  + מעסיק / מעסיקה (מַעֲסִיק / מַעֲסִיקָה) [маасик / маасика] → מילים
+  + להעסיק (לְהַעֲסִיק) [леhаасик] → הפיעל מילים
+JSON обновлён: +12 слов
+→ база опубликована в GitHub
+  ✓ new_words_מילים.apkg (9 карточек)
+  ✓ new_words_פיעל.apkg (1 карточек)
+  ✓ new_words_פעל.apkg (1 карточек)
+  ✓ new_words_הפיעל.apkg (1 карточек)
+Готово: 4 файл(ов)
+  → /home/runner/work/hebrew-anki-words/hebrew-anki-words/new_words_מילים.apkg
+  → /home/runner/work/hebrew-anki-words/hebrew-anki-words/new_words_פיעל.apkg
+  → /home/runner/work/hebrew-anki-words/hebrew-anki-words/new_words_פעל.apkg
+  → /home/runner/work/hebrew-anki-words/hebrew-anki-words/new_words_הפיעל.apkg
+Спряжения פיעל: לפספס
+DONE cards: 3 audio fail: 0 [] -> /Users/andreilevitskii/Claude/Projects/Hebrew Json/conj_פיעל_2026-12-13-shiur.apkg
+Спряжения פעל: לעסוק
+DONE cards: 3 audio fail: 0 [] -> /Users/andreilevitskii/Claude/Projects/Hebrew Json/conj_פעל_2026-12-13-shiur.apkg
+Спряжения הפיעל: להעסיק
+DONE cards: 3 audio fail: 0 [] -> /Users/andreilevitskii/Claude/Projects/Hebrew Json/conj_הפיעל_2026-12-13-shiur.apkg
+Файлы: conj_הפיעל_2026-12-13-shiur.apkg, conj_פיעל_2026-12-13-shiur.apkg, conj_פעל_2026-12-13-shiur.apkg, new_words_הפיעל.apkg, new_words_מילים.apkg, new_words_פיעל.apkg, new_words_פעל.apkg
