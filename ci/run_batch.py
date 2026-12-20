@@ -6,7 +6,8 @@
 The batch file is either a list of word entries (same format as
 add_words.py --words-file) or {"words": [...], "conj": true}.
 Steps: add_words.py (JSON + audio + .apkg + push to main), then conjugation
-cards for the verbs that were actually added (conj_tools/conj_deck.py, Pealim).
+cards for the verbs that were actually added (conj_tools/conj_deck.py, Pealim),
+all binyanim in one file conj_<batch>.apkg.
 All .apkg files and report.txt go to OUT_DIR.
 The ElevenLabs key comes from the ELEVENLABS_API_KEY env var (repo secret HEBREW_CARDS_CLAUDE)
 and is written only to the runner's ~/.config/hebrew-json/elevenlabs_key.
@@ -99,21 +100,22 @@ for w in words:
     if sec != "מילים" and w["hebrew"].strip() in added:
         by_binyan[sec.replace(" מילים", "")].append(w["hebrew"].strip())
 conj_failed = False
-if want_conj:
+if want_conj and by_binyan:
+    # all binyanim of the batch go into ONE file: conj_<batch>.apkg
+    outname = f"conj_{name}"
+    cmd = [sys.executable, os.path.join(ROOT, "conj_tools", "conj_deck.py"), "--out", outname]
     for binyan, verbs in by_binyan.items():
-        outname = f"conj_{binyan}_{name}"
         log(f"Спряжения {binyan}: {', '.join(verbs)}")
-        c = subprocess.run([sys.executable, os.path.join(ROOT, "conj_tools", "conj_deck.py"),
-                            "--binyan", binyan, "--verbs", ",".join(verbs), "--out", outname],
-                           capture_output=True, text=True, cwd=ROOT)
-        cout = c.stdout + c.stderr
-        print(cout, flush=True)
-        for line in cout.splitlines():
-            if line.startswith(("✗", "DONE", "⚠")) or "не удался" in line:
-                log(line.rstrip())
-        if c.returncode != 0:
-            conj_failed = True
-            log(f"⚠ Спряжения {binyan} не собраны (код {c.returncode})")
+        cmd += ["--group", f"{binyan}={','.join(verbs)}"]
+    c = subprocess.run(cmd, capture_output=True, text=True, cwd=ROOT)
+    cout = c.stdout + c.stderr
+    print(cout, flush=True)
+    for line in cout.splitlines():
+        if line.startswith(("✗", "DONE", "⚠")) or "не удался" in line:
+            log(line.rstrip())
+    if c.returncode != 0:
+        conj_failed = True
+        log(f"⚠ Спряжения собраны не полностью (код {c.returncode})")
 
 # 4. collect decks
 decks = sorted(glob.glob(os.path.join(ROOT, "*.apkg")))

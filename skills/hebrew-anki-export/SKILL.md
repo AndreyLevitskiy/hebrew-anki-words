@@ -175,14 +175,14 @@ Primary: ElevenLabs (replaced macOS Carmit as the main voice in July 2026). Conf
 
 ## Step 8 — Conjugation cards for new verbs
 
-If the batch had verbs, after Step 6 build their conjugation cards (3 random forms each: past, future, present/imperative) into `Спряжения::<binyan>`:
+If the batch had verbs, after Step 6 build their conjugation cards (3 random forms each: past, future, present/imperative) into one deck `Hebrew-Russian::Спряжения`:
 
 ```bash
 cd "/Users/andreilevitskii/Claude/Projects/Hebrew Json"
-python3 conj_tools/conj_deck.py --binyan הפיעל --verbs "להקפיד,להגיש" --out conj_הפיעל_$(date +%F)
+python3 conj_tools/conj_deck.py --group "הפיעל=להקפיד,להגיש" --group "פיעל=לדבר" --out conj_$(date +%F)
 ```
 
-One call per binyan. Output `conj_<binyan>_<date>.apkg` in the project folder + a copy on the Desktop. Forms come from Pealim; verbs Pealim can't find (or whose binyan differs) are listed with `✗` — report them. Details and pitfalls: skill `hebrew-conjugation-decks`.
+One call for the whole batch, one `--group` per binyan. Output one file `conj_<date>.apkg` in the project folder + a copy on the Desktop. Forms come from Pealim; verbs Pealim can't find (or whose binyan differs) are listed with `✗` — report them. Details and pitfalls: skill `hebrew-conjugation-decks`.
 
 ---
 
